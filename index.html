@@ -294,6 +294,13 @@
       overflow: hidden;
     }
 
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .featured-meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -886,10 +893,10 @@
       <!-- PIN Lock Screen -->
       <div id="adminPinScreen">
         <p style="color: var(--muted); margin-bottom: 12px; font-size: 0.92rem;">
-          Naye apps, videos ya updates add karne ke liye Admin PIN daalein (Default PIN: <strong>ENTER PIN</strong>).
+          Naye apps, videos ya updates add karne ke liye apna Admin PIN daalein.
         </p>
         <div class="form-grid">
-          <input type="password" id="pinInput" placeholder="Enter PIN (PIN)" />
+          <input type="password" id="pinInput" placeholder="Enter Admin PIN" />
           <button class="btn btn-primary" onclick="unlockAdmin()">Unlock Studio</button>
         </div>
       </div>
@@ -921,6 +928,10 @@
               </div>
             </div>
             <div>
+              <label>App Icon Image (Filename ya URL — Optional)</label>
+              <input type="text" id="aIcon" placeholder="e.g. fitout.png ya https://..." />
+            </div>
+            <div>
               <label>Short Tagline</label>
               <input type="text" id="aTagline" required placeholder="App ka 1-line benefit likhein" />
             </div>
@@ -935,7 +946,7 @@
               </div>
             </div>
             <div>
-              <label>Direct APK Download URL (GitHub Releases / Drive)</label>
+              <label>Download / App Store URL</label>
               <input type="url" id="aApkUrl" required placeholder="https://..." />
             </div>
             <div>
@@ -1005,7 +1016,7 @@
           <div class="form-grid">
             <button class="btn btn-primary" onclick="copyExportJson()">Copy Data JSON</button>
             <textarea id="exportBox" rows="6" readonly></textarea>
-            <button class="btn btn-danger btn-sm" onclick="clearAllData()">Clear All Data</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAllData()">Reset to Live Data</button>
           </div>
         </div>
       </div>
@@ -1014,33 +1025,46 @@
 
   <script>
     // ==========================================
-    // 1. CLEAN DATA (Koi dummy data nahi hai)
+    // 1. LIVE DATA (Yahan apna PIN aur Apps set karein)
     // ==========================================
-    const ADMIN_PIN = "Admin@1993";
-    const STORAGE_KEY = "indie_app_store_clean_v2";
+    const ADMIN_PIN = "1234"; // Ise apni marzi ke PIN se badal sakte hain
+    const STORAGE_KEY = "indie_app_store_live_v3";
 
-   const DEFAULT_DATA = {
-  "studioName": "My App Studio",
-  "heroTitle": "My Official App Store & Showcase.",
-  "heroSubtitle": "Yahan aapko mere sabhi official Android aur Web apps, live demo videos aur latest updates ek hi jagah milenge—safe, fast aur direct download ke saath.",
-  "apps": [
-    {
-      "id": 1796547029552,
-      "name": "FITOUT.AI",
-      "category": "AI Apps",
-      "tagline": "Your personal AI Virtual Dressing Room. Try on tops, sarees, and dresses instantly with realistic AI before shopping.",
-      "version": "1.0.10",
-      "size": "8 MB",
-      "downloads": 0,
-      "apkUrl": "https://www.phonepeappstore.com/apps/lifestyle/fitout-ai/com.fitout.ai/?page=details&id=com.fitout.ai",
-      "storeUrl": "https://www.phonepeappstore.com/apps/lifestyle/fitout-ai/com.fitout.ai/?page=details&id=com.fitout.ai",
-      "description": "FitOut AI – Virtual Clothes Try-On & AI Dressing Room\nOnline kapde khareedne se pehle sochna band karein—FitOut AI ke sath pehle pehan kar dekhein!\n\nKya aapko online shopping karte waqt hamesha yeh darr rehta hai ki kapda aap par kaisa lagega? Kya aap baar-baar size aur fitting ke chakkar me returns aur exchanges se pareshan hain? FitOut AI aapka personal pocket AI stylist aur virtual fitting room hai, jo fashion shopping ko aasan, smart aur mazedaar banata hai.\n\nChahe aapko koi nayi Saree pasand aayi ho, Western Dress, Trendy Kurti, ya Casual Top—ab aap bina kisi dukan par gaye ya bina order kiye, seedhe apne phone par dekh sakte hain ki wo outfit aapki body type aur skin tone par kaisa lagega.\n\n🌟 FitOut AI Ke Mukhya Features:\n1. Ultra-Realistic AI Virtual Try-On\nFitOut AI ka advanced deep-learning engine aapki selfie ya full-body photo par chune hue kapde ko natural tarike se fit karta hai. Yeh kapde ke folds, fabric texture, lighting aur aapke body posture ko dhyan me rakhkar bilkul real look generate karta hai.\n\n2. Kisi Bhi Online Store Ka Link Paste Karein\nAmazon, Meesho, Flipkart, Myntra ya Ajio par koi kapda pasand aaya? Bas product ka URL copy karein aur FitOut AI me paste karein. Hamara smart scraper product image turant nikal leta hai taaki aap use 1-click me apne upar try kar sakein.\n\n3. Trending Handpicked Catalog\nAgar aapke paas koi photo nahi hai, toh hamare in-app handpicked collection se latest trending tops, party dresses aur ethnic wear chunein aur dekhein ki wo aap par kaisa lagta hai.\n\n4. Har Tarah Ke Outfits Ka Support\nEthnic & Traditional: Sarees, Kurtis, Anarkali, Lehenga aur Suits."
-    }
-  ],
-  "videos": [],
-  "updates": []
-};
-
+    const DEFAULT_DATA = {
+      "studioName": "My App Studio",
+      "heroTitle": "My Official App Store & Showcase.",
+      "heroSubtitle": "Yahan aapko mere sabhi official Android aur Web apps, live demo videos aur latest updates ek hi jagah milenge—safe, fast aur direct download ke saath.",
+      "apps": [
+        {
+          "id": 1796547029552,
+          "name": "FITOUT.AI",
+          "icon": "fitout.png",
+          "category": "AI Apps",
+          "tagline": "Your personal AI Virtual Dressing Room. Try on tops, sarees, and dresses instantly with realistic AI before shopping.",
+          "version": "1.0.10",
+          "size": "8 MB",
+          "downloads": 0,
+          "apkUrl": "https://www.phonepeappstore.com/apps/lifestyle/fitout-ai/com.fitout.ai/?page=details&id=com.fitout.ai",
+          "storeUrl": "https://www.phonepeappstore.com/apps/lifestyle/fitout-ai/com.fitout.ai/?page=details&id=com.fitout.ai",
+          "description": "FitOut AI – Virtual Clothes Try-On & AI Dressing Room\nOnline kapde khareedne se pehle sochna band karein—FitOut AI ke sath pehle pehan kar dekhein!\n\nKya aapko online shopping karte waqt hamesha yeh darr rehta hai ki kapda aap par kaisa lagega? Kya aap baar-baar size aur fitting ke chakkar me returns aur exchanges se pareshan hain? FitOut AI aapka personal pocket AI stylist aur virtual fitting room hai, jo fashion shopping ko aasan, smart aur mazedaar banata hai.\n\nChahe aapko koi nayi Saree pasand aayi ho, Western Dress, Trendy Kurti, ya Casual Top—ab aap bina kisi dukan par gaye ya bina order kiye, seedhe apne phone par dekh sakte hain ki wo outfit aapki body type aur skin tone par kaisa lagega.\n\n🌟 FitOut AI Ke Mukhya Features:\n1. Ultra-Realistic AI Virtual Try-On\nFitOut AI ka advanced deep-learning engine aapki selfie ya full-body photo par chune hue kapde ko natural tarike se fit karta hai. Yeh kapde ke folds, fabric texture, lighting aur aapke body posture ko dhyan me rakhkar bilkul real look generate karta hai.\n\n2. Kisi Bhi Online Store Ka Link Paste Karein\nAmazon, Meesho, Flipkart, Myntra ya Ajio par koi kapda pasand aaya? Bas product ka URL copy karein aur FitOut AI me paste karein. Hamara smart scraper product image turant nikal leta hai taaki aap use 1-click me apne upar try kar sakein.\n\n3. Trending Handpicked Catalog\nAgar aapke paas koi photo nahi hai, toh hamare in-app handpicked collection se latest trending tops, party dresses aur ethnic wear chunein aur dekhein ki wo aap par kaisa lagta hai.\n\n4. Har Tarah Ke Outfits Ka Support\nEthnic & Traditional: Sarees, Kurtis, Anarkali, Lehenga aur Suits."
+        },
+        {
+          "id": 1796547029999,
+          "name": "PULSE Dating",
+          "icon": "pulse.png",
+          "category": "Social",
+          "tagline": "Real-time fast messaging, instant notifications aur live tap-to-join rooms ke saath modern dating experience.",
+          "version": "1.0.0",
+          "size": "25 MB",
+          "downloads": 0,
+          "apkUrl": "PULSE_LINK_YAHAN_DALEIN",
+          "storeUrl": "PULSE_LINK_YAHAN_DALEIN",
+          "description": "PULSE Dating – Real-Time Connections & Live Tap-to-Join\nNaye logon se milne aur real-time mein connect hone ka sabse fast aur modern tarika.\n\n🌟 Mukhya Features:\n1. Real-Time Fast Messaging: Bina kisi delay ke instant chat aur smooth messaging experience.\n2. Live Tap-to-Join: Ek tap mein live interactions aur conversations join karein.\n3. Instant Notifications: Koi bhi zaroori message ya match miss na ho, chahe phone lock hi kyun na ho.\n4. Sleek Dark UI: Aankhon ke liye aaramdayak aur modern dark-mode design."
+        }
+      ],
+      "videos": [],
+      "updates": []
+    };
 
     let storeData = loadData();
     let currentCategory = "All";
@@ -1067,8 +1091,16 @@
     }
 
     // ==========================================
-    // 3. RENDER FUNCTIONS
+    // 3. HELPER & RENDER FUNCTIONS
     // ==========================================
+    function getAppIconHtml(app) {
+      if (app.icon && app.icon.trim() !== "") {
+        return `<img src="${app.icon}" alt="${app.name}" onerror="this.parentElement.textContent='${app.name.charAt(0).toUpperCase()}'" />`;
+      } else {
+        return app.name.charAt(0).toUpperCase();
+      }
+    }
+
     function renderAll() {
       document.getElementById("studioNameNav").textContent = storeData.studioName;
       document.getElementById("studioNameFooter").textContent = storeData.studioName;
@@ -1110,7 +1142,7 @@
       container.innerHTML = `
         <span class="featured-tag">Featured Release</span>
         <div class="featured-header">
-          <div class="app-icon">${app.name.charAt(0).toUpperCase()}</div>
+          <div class="app-icon">${getAppIconHtml(app)}</div>
           <div>
             <h3 style="font-size:1.05rem;">${app.name}</h3>
             <span style="font-size:0.78rem; color:var(--muted);">${app.category}</span>
@@ -1174,7 +1206,7 @@
         card.innerHTML = `
           <div>
             <div class="app-card-top">
-              <div class="app-icon">${app.name.charAt(0).toUpperCase()}</div>
+              <div class="app-icon">${getAppIconHtml(app)}</div>
               <div>
                 <h3>${app.name}</h3>
                 <span style="font-size:0.8rem; color:var(--muted);">${app.category} • ${app.version}</span>
@@ -1184,7 +1216,7 @@
             <div class="tag-row">
               <span class="mini-tag">${app.size}</span>
               <span class="mini-tag">${app.downloads} Downloads</span>
-              <span class="mini-tag" style="color:#6ee7b7;">Verified APK</span>
+              <span class="mini-tag" style="color:#6ee7b7;">Verified</span>
             </div>
           </div>
           <div class="card-actions">
@@ -1271,21 +1303,21 @@
 
       document.getElementById("modalAppName").textContent = app.name;
       let storeBtnHtml = "";
-      if (app.storeUrl && app.storeUrl.trim() !== "") {
+      if (app.storeUrl && app.storeUrl.trim() !== "" && app.storeUrl !== app.apkUrl) {
         storeBtnHtml = `<a href="${app.storeUrl}" target="_blank" class="btn btn-outline">Open on Store</a>`;
       }
 
       document.getElementById("modalAppBody").innerHTML = `
         <div class="app-card-top">
-          <div class="app-icon">${app.name.charAt(0).toUpperCase()}</div>
+          <div class="app-icon">${getAppIconHtml(app)}</div>
           <div>
             <p style="color:var(--muted); font-size:0.9rem;">${app.category} • ${app.version} • ${app.size}</p>
             <p style="margin-top:4px; font-size:0.95rem;">${app.tagline}</p>
           </div>
         </div>
-        <p style="color:#d4d4d8; font-size:0.94rem; margin: 16px 0 22px;">${app.description}</p>
+        <p style="color:#d4d4d8; font-size:0.94rem; margin: 16px 0 22px; white-space: pre-line;">${app.description}</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-primary" onclick="downloadApp(${app.id})">Download APK (${app.size})</button>
+          <button class="btn btn-primary" onclick="downloadApp(${app.id})">Get App (${app.size})</button>
           ${storeBtnHtml}
         </div>
       `;
@@ -1391,6 +1423,7 @@
       const newApp = {
         id: Date.now(),
         name: document.getElementById("aName").value.trim(),
+        icon: document.getElementById("aIcon").value.trim(),
         category: document.getElementById("aCategory").value,
         tagline: document.getElementById("aTagline").value.trim(),
         version: document.getElementById("aVersion").value.trim(),
@@ -1498,7 +1531,7 @@
     }
 
     function clearAllData() {
-      if (confirm("Kya aap saara data clear karna chahte hain?")) {
+      if (confirm("Kya aap local browser data reset karke live data load karna chahte hain?")) {
         localStorage.removeItem(STORAGE_KEY);
         storeData = JSON.parse(JSON.stringify(DEFAULT_DATA));
         saveData();
