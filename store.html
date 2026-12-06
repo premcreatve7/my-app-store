@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My App Studio — Official App Store & Showcase</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #1a1a20;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --green: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      border-color: #3f3f46;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .hero {
+      padding: 72px 0 60px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 300px;
+      border-radius: 38px;
+      background: #0d0d11;
+      border: 6px solid #27272a;
+      padding: 16px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 20px;
+      background: #000;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+    }
+
+    .phone-screen {
+      background: linear-gradient(165deg, #181822 0%, #101014 100%);
+      border-radius: 24px;
+      padding: 18px;
+      border: 1px solid #27272a;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .featured-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .featured-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      margin: 14px 0 16px;
+    }
+
+    .featured-meta small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .featured-meta strong {
+      font-size: 0.85rem;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: #3f3f46;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      width: 260px;
+      max-width: 100%;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: #3f3f46;
+    }
+
+    .app-card-top {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .app-tagline {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mini-tag {
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .video-thumb {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #1e1b4b, #18181b);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .play-circle {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.92);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-info {
+      padding: 16px;
+    }
+
+    .video-info h3 {
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .video-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-left: 10px;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -32px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .timeline-type {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .admin-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .video-player-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .video-player-box iframe,
+    .video-player-box video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 44px;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions, .hero-stats {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo" id="studioLogo">M</div>
+        <span id="studioNameNav">My App Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#videos">Videos</a>
+        <a href="#updates">Updates</a>
+      </nav>
+      <button class="btn btn-outline btn-sm" onclick="openAdminModal()">Admin Studio</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Verified Direct APK & Official Store Releases
+        </div>
+        <h1 id="heroTitle">My Official App Store & Showcase.</h1>
+        <p id="heroSubtitle">
+          Yahan aapko mere sabhi official Android aur Web apps, live demo videos aur latest updates ek hi jagah milenge—safe, fast aur direct download ke saath.
+        </p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn btn-primary">Explore All Apps</a>
+          <a href="#videos" class="btn btn-outline">Watch Demos</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num" id="statApps">0</div>
+            <div class="stat-label">Published Apps</div>
+          </div>
+          <div>
+            <div class="stat-num" id="statDownloads">0</div>
+            <div class="stat-label">Total Downloads</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Safe & Verified</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured App Phone Mockup -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="featuredAppCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps Collection Section -->
+    <section id="apps">
+      <div class="section-head">
+        <div>
+          <h2>App Store Collection</h2>
+          <p>Direct APK download karein ya official store par dekhein.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-pills" id="categoryPills">
+          <button class="pill active" onclick="setCategory('All', this)">All</button>
+          <button class="pill" onclick="setCategory('AI Apps', this)">AI Apps</button>
+          <button class="pill" onclick="setCategory('Social', this)">Social</button>
+          <button class="pill" onclick="setCategory('Tools', this)">Tools</button>
+        </div>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search apps..."
+          oninput="renderApps()"
+        />
+      </div>
+
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+
+    <!-- Video Showcase Section -->
+    <section id="videos">
+      <div class="section-head">
+        <div>
+          <h2>App Demos & Videos</h2>
+          <p>Install karne se pehle apps ko live chalta hua dekhein.</p>
+        </div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- Updates / Changelog Section -->
+    <section id="updates">
+      <div class="section-head">
+        <div>
+          <h2>Latest Updates & Releases</h2>
+          <p>Har naye version aur feature improvement ka transparent record.</p>
+        </div>
+      </div>
+      <div class="timeline" id="updatesTimeline"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="yearNow"></span> <span id="studioNameFooter">My App Studio</span>.</p>
+    </div>
+  </footer>
+
+  <!-- App Detail Modal -->
+  <div class="modal-backdrop" id="appModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalAppName">App Details</h3>
+        <button class="close-btn" onclick="closeModal('appModal')">&times;</button>
+      </div>
+      <div id="modalAppBody"></div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalVideoTitle">Video Preview</h3>
+        <button class="close-btn" onclick="closeVideoModal()">&times;</button>
+      </div>
+      <div class="video-player-box" id="videoPlayerContainer"></div>
+      <p id="modalVideoDesc" style="color: var(--muted); font-size: 0.92rem;"></p>
+    </div>
+  </div>
+
+  <!-- Admin Studio Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Admin Studio</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+      </div>
+
+      <!-- PIN Lock Screen -->
+      <div id="adminPinScreen">
+        <p style="color: var(--muted); margin-bottom: 12px; font-size: 0.92rem;">
+          Naye apps, videos ya updates add karne ke liye Admin PIN daalein (Default PIN: <strong>ENTER PIN</strong>).
+        </p>
+        <div class="form-grid">
+          <input type="password" id="pinInput" placeholder="Enter PIN (PIN)" />
+          <button class="btn btn-primary" onclick="unlockAdmin()">Unlock Studio</button>
+        </div>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminPanelContent" style="display: none;">
+        <div class="admin-tabs">
+          <button class="pill active" onclick="switchAdminTab('appsTab', this)">Manage Apps</button>
+          <button class="pill" onclick="switchAdminTab('videosTab', this)">Manage Videos</button>
+          <button class="pill" onclick="switchAdminTab('updatesTab', this)">Manage Updates</button>
+          <button class="pill" onclick="switchAdminTab('exportTab', this)">Export / Save Live</button>
+        </div>
+
+        <!-- Tab 1: Apps -->
+        <div id="appsTab" class="admin-tab-body">
+          <form onsubmit="addApp(event)" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label>App Name</label>
+                <input type="text" id="aName" required placeholder="Apne app ka naam likhein" />
+              </div>
+              <div>
+                <label>Category</label>
+                <select id="aCategory">
+                  <option value="AI Apps">AI Apps</option>
+                  <option value="Social">Social</option>
+                  <option value="Tools">Tools</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label>Short Tagline</label>
+              <input type="text" id="aTagline" required placeholder="App ka 1-line benefit likhein" />
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label>Version</label>
+                <input type="text" id="aVersion" required placeholder="v1.0.0" />
+              </div>
+              <div>
+                <label>File Size</label>
+                <input type="text" id="aSize" required placeholder="e.g. 25 MB" />
+              </div>
+            </div>
+            <div>
+              <label>Direct APK Download URL (GitHub Releases / Drive)</label>
+              <input type="url" id="aApkUrl" required placeholder="https://..." />
+            </div>
+            <div>
+              <label>Official Store Link (Optional - Indus / Amazon / Play)</label>
+              <input type="url" id="aStoreUrl" placeholder="https://..." />
+            </div>
+            <div>
+              <label>App Description & Key Features</label>
+              <textarea id="aDesc" rows="3" required placeholder="App ke baare mein detail likhein..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Publish App</button>
+          </form>
+          <div class="admin-list" id="adminAppsList"></div>
+        </div>
+
+        <!-- Tab 2: Videos -->
+        <div id="videosTab" class="admin-tab-body" style="display: none;">
+          <form onsubmit="addVideo(event)" class="form-grid">
+            <div>
+              <label>Video Title</label>
+              <input type="text" id="vTitle" required placeholder="Video ka title likhein" />
+            </div>
+            <div>
+              <label>YouTube Link (Normal / Shorts) ya Direct MP4 Link</label>
+              <input type="url" id="vUrl" required placeholder="https://..." />
+            </div>
+            <div>
+              <label>Short Description</label>
+              <input type="text" id="vDesc" required placeholder="Is video mein kya dikhaya gaya hai?" />
+            </div>
+            <button type="submit" class="btn btn-primary">+ Publish Video</button>
+          </form>
+          <div class="admin-list" id="adminVideosList"></div>
+        </div>
+
+        <!-- Tab 3: Updates -->
+        <div id="updatesTab" class="admin-tab-body" style="display: none;">
+          <form onsubmit="addUpdate(event)" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label>Update Title</label>
+                <input type="text" id="uTitle" required placeholder="Update ka title likhein" />
+              </div>
+              <div>
+                <label>Type</label>
+                <select id="uType">
+                  <option value="New Release">New Release</option>
+                  <option value="Feature Update">Feature Update</option>
+                  <option value="Bug Fix">Bug Fix</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label>Details</label>
+              <textarea id="uDesc" rows="2" required placeholder="Is update mein kya naya hai?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Post Update</button>
+          </form>
+          <div class="admin-list" id="adminUpdatesList"></div>
+        </div>
+
+        <!-- Tab 4: Export -->
+        <div id="exportTab" class="admin-tab-body" style="display: none;">
+          <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
+            GitHub par live karne se pehle <strong>Copy Data JSON</strong> dabayein aur <code>index.html</code> ke andar <code>DEFAULT_DATA</code> ki jagah paste karke save kar dein.
+          </p>
+          <div class="form-grid">
+            <button class="btn btn-primary" onclick="copyExportJson()">Copy Data JSON</button>
+            <textarea id="exportBox" rows="6" readonly></textarea>
+            <button class="btn btn-danger btn-sm" onclick="clearAllData()">Clear All Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. CLEAN DATA (Koi dummy data nahi hai)
+    // ==========================================
+    const ADMIN_PIN = "Admin@1993";
+    const STORAGE_KEY = "indie_app_store_clean_v2";
+
+    const DEFAULT_DATA = {
+      studioName: "My App Studio",
+      heroTitle: "My Official App Store & Showcase.",
+      heroSubtitle: "Yahan aapko mere sabhi official Android aur Web apps, live demo videos aur latest updates ek hi jagah milenge—safe, fast aur direct download ke saath.",
+      apps: [],
+      videos: [],
+      updates: []
+    };
+
+    let storeData = loadData();
+    let currentCategory = "All";
+
+    // ==========================================
+    // 2. DATA LOAD & SAVE
+    // ==========================================
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      } else {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+      renderAll();
+    }
+
+    // ==========================================
+    // 3. RENDER FUNCTIONS
+    // ==========================================
+    function renderAll() {
+      document.getElementById("studioNameNav").textContent = storeData.studioName;
+      document.getElementById("studioNameFooter").textContent = storeData.studioName;
+      document.getElementById("studioLogo").textContent = storeData.studioName.charAt(0).toUpperCase();
+      document.getElementById("heroTitle").textContent = storeData.heroTitle;
+      document.getElementById("heroSubtitle").textContent = storeData.heroSubtitle;
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+      document.getElementById("statApps").textContent = storeData.apps.length;
+      let totalDownloads = 0;
+      for (let i = 0; i < storeData.apps.length; i++) {
+        totalDownloads = totalDownloads + (storeData.apps[i].downloads || 0);
+      }
+      document.getElementById("statDownloads").textContent = totalDownloads.toLocaleString("en-IN");
+
+      renderFeaturedApp();
+      renderApps();
+      renderVideos();
+      renderUpdates();
+      renderAdminLists();
+    }
+
+    function renderFeaturedApp() {
+      const container = document.getElementById("featuredAppCard");
+      if (storeData.apps.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding: 20px 8px;">
+            <span class="featured-tag">Featured Slot</span>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+              Abhi koi app add nahi hua hai. Apna pehla app yahan dikhane ke liye Admin Studio kholein.
+            </p>
+            <button class="btn btn-outline btn-sm" onclick="openAdminModal()">+ Add First App</button>
+          </div>
+        `;
+        return;
+      }
+
+      const app = storeData.apps[0];
+      container.innerHTML = `
+        <span class="featured-tag">Featured Release</span>
+        <div class="featured-header">
+          <div class="app-icon">${app.name.charAt(0).toUpperCase()}</div>
+          <div>
+            <h3 style="font-size:1.05rem;">${app.name}</h3>
+            <span style="font-size:0.78rem; color:var(--muted);">${app.category}</span>
+          </div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted);">${app.tagline}</p>
+        <div class="featured-meta">
+          <div><small>Version</small><strong>${app.version}</strong></div>
+          <div><small>Size</small><strong>${app.size}</strong></div>
+          <div><small>Downloads</small><strong>${app.downloads}</strong></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="openAppModal(${app.id})">
+          View & Download
+        </button>
+      `;
+    }
+
+    function setCategory(cat, btnEl) {
+      currentCategory = cat;
+      const pills = document.querySelectorAll("#categoryPills .pill");
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].classList.remove("active");
+      }
+      btnEl.classList.add("active");
+      renderApps();
+    }
+
+    function renderApps() {
+      const grid = document.getElementById("appsGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      if (storeData.apps.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Abhi koi app publish nahi kiya gaya hai. Upar <strong>Admin Studio</strong> se apna pehla app add karein.</div>`;
+        return;
+      }
+
+      const filtered = [];
+      for (let i = 0; i < storeData.apps.length; i++) {
+        const app = storeData.apps[i];
+        const matchCategory = (currentCategory === "All" || app.category === currentCategory);
+        const matchSearch = (
+          app.name.toLowerCase().includes(query) ||
+          app.tagline.toLowerCase().includes(query)
+        );
+
+        if (matchCategory && matchSearch) {
+          filtered.push(app);
+        }
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Is filter ke liye koi app nahi mila.</div>`;
+        return;
+      }
+
+      for (let i = 0; i < filtered.length; i++) {
+        const app = filtered[i];
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.innerHTML = `
+          <div>
+            <div class="app-card-top">
+              <div class="app-icon">${app.name.charAt(0).toUpperCase()}</div>
+              <div>
+                <h3>${app.name}</h3>
+                <span style="font-size:0.8rem; color:var(--muted);">${app.category} • ${app.version}</span>
+              </div>
+            </div>
+            <p class="app-tagline">${app.tagline}</p>
+            <div class="tag-row">
+              <span class="mini-tag">${app.size}</span>
+              <span class="mini-tag">${app.downloads} Downloads</span>
+              <span class="mini-tag" style="color:#6ee7b7;">Verified APK</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-outline btn-sm" onclick="openAppModal(${app.id})">Details</button>
+            <button class="btn btn-primary btn-sm" onclick="downloadApp(${app.id})">Download</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("videoGrid");
+      grid.innerHTML = "";
+
+      if (storeData.videos.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Abhi koi demo video add nahi kiya gaya hai.</div>`;
+        return;
+      }
+
+      for (let i = 0; i < storeData.videos.length; i++) {
+        const vid = storeData.videos[i];
+        const ytId = extractYouTubeId(vid.url);
+        let thumbHtml = `<div class="play-circle">&#9654;</div>`;
+
+        if (ytId) {
+          thumbHtml = `
+            <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${vid.title}" />
+            <div class="play-circle">&#9654;</div>
+          `;
+        }
+
+        const card = document.createElement("div");
+        card.className = "video-card";
+        card.onclick = function () { openVideoModal(vid.id); };
+        card.innerHTML = `
+          <div class="video-thumb">${thumbHtml}</div>
+          <div class="video-info">
+            <h3>${vid.title}</h3>
+            <p>${vid.description}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function renderUpdates() {
+      const timeline = document.getElementById("updatesTimeline");
+      timeline.innerHTML = "";
+
+      if (storeData.updates.length === 0) {
+        timeline.innerHTML = `<div class="empty-state">Abhi koi update post nahi kiya gaya hai.</div>`;
+        return;
+      }
+
+      for (let i = 0; i < storeData.updates.length; i++) {
+        const item = storeData.updates[i];
+        const div = document.createElement("div");
+        div.className = "timeline-item";
+        div.innerHTML = `
+          <div class="timeline-meta">
+            <span class="timeline-type">${item.type}</span>
+            <span>${item.date}</span>
+          </div>
+          <h3 style="font-size:1.05rem; margin-bottom:6px;">${item.title}</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">${item.description}</p>
+        `;
+        timeline.appendChild(div);
+      }
+    }
+
+    // ==========================================
+    // 4. MODALS & VIDEO LOGIC
+    // ==========================================
+    function openAppModal(appId) {
+      let app = null;
+      for (let i = 0; i < storeData.apps.length; i++) {
+        if (storeData.apps[i].id === appId) {
+          app = storeData.apps[i];
+          break;
+        }
+      }
+      if (!app) return;
+
+      document.getElementById("modalAppName").textContent = app.name;
+      let storeBtnHtml = "";
+      if (app.storeUrl && app.storeUrl.trim() !== "") {
+        storeBtnHtml = `<a href="${app.storeUrl}" target="_blank" class="btn btn-outline">Open on Store</a>`;
+      }
+
+      document.getElementById("modalAppBody").innerHTML = `
+        <div class="app-card-top">
+          <div class="app-icon">${app.name.charAt(0).toUpperCase()}</div>
+          <div>
+            <p style="color:var(--muted); font-size:0.9rem;">${app.category} • ${app.version} • ${app.size}</p>
+            <p style="margin-top:4px; font-size:0.95rem;">${app.tagline}</p>
+          </div>
+        </div>
+        <p style="color:#d4d4d8; font-size:0.94rem; margin: 16px 0 22px;">${app.description}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="downloadApp(${app.id})">Download APK (${app.size})</button>
+          ${storeBtnHtml}
+        </div>
+      `;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function downloadApp(appId) {
+      for (let i = 0; i < storeData.apps.length; i++) {
+        if (storeData.apps[i].id === appId) {
+          storeData.apps[i].downloads = (storeData.apps[i].downloads || 0) + 1;
+          saveData();
+          window.open(storeData.apps[i].apkUrl, "_blank");
+          break;
+        }
+      }
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      if (url.includes("youtu.be/")) {
+        return url.split("youtu.be/")[1].split("?")[0];
+      } else if (url.includes("youtube.com/watch?v=")) {
+        return url.split("v=")[1].split("&")[0];
+      } else if (url.includes("youtube.com/shorts/")) {
+        return url.split("shorts/")[1].split("?")[0];
+      } else {
+        return null;
+      }
+    }
+
+    function openVideoModal(videoId) {
+      let vid = null;
+      for (let i = 0; i < storeData.videos.length; i++) {
+        if (storeData.videos[i].id === videoId) {
+          vid = storeData.videos[i];
+          break;
+        }
+      }
+      if (!vid) return;
+
+      document.getElementById("modalVideoTitle").textContent = vid.title;
+      document.getElementById("modalVideoDesc").textContent = vid.description;
+
+      const playerBox = document.getElementById("videoPlayerContainer");
+      const ytId = extractYouTubeId(vid.url);
+
+      if (ytId) {
+        playerBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      } else {
+        playerBox.innerHTML = `<video src="${vid.url}" controls autoplay></video>`;
+      }
+
+      document.getElementById("videoModal").classList.add("open");
+    }
+
+    function closeVideoModal() {
+      document.getElementById("videoPlayerContainer").innerHTML = "";
+      closeModal("videoModal");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // ==========================================
+    // 5. ADMIN STUDIO LOGIC
+    // ==========================================
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function unlockAdmin() {
+      const enteredPin = document.getElementById("pinInput").value.trim();
+      if (enteredPin === ADMIN_PIN) {
+        document.getElementById("adminPinScreen").style.display = "none";
+        document.getElementById("adminPanelContent").style.display = "block";
+        updateExportBox();
+      } else {
+        alert("Galat PIN!");
+      }
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      const tabs = document.querySelectorAll(".admin-tab-body");
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].style.display = "none";
+      }
+      document.getElementById(tabId).style.display = "block";
+
+      const pills = document.querySelectorAll(".admin-tabs .pill");
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].classList.remove("active");
+      }
+      btnEl.classList.add("active");
+
+      if (tabId === "exportTab") {
+        updateExportBox();
+      }
+    }
+
+    function addApp(event) {
+      event.preventDefault();
+      const newApp = {
+        id: Date.now(),
+        name: document.getElementById("aName").value.trim(),
+        category: document.getElementById("aCategory").value,
+        tagline: document.getElementById("aTagline").value.trim(),
+        version: document.getElementById("aVersion").value.trim(),
+        size: document.getElementById("aSize").value.trim(),
+        downloads: 0,
+        apkUrl: document.getElementById("aApkUrl").value.trim(),
+        storeUrl: document.getElementById("aStoreUrl").value.trim(),
+        description: document.getElementById("aDesc").value.trim()
+      };
+      storeData.apps.unshift(newApp);
+      saveData();
+      event.target.reset();
+      alert("Naya App add ho gaya!");
+    }
+
+    function addVideo(event) {
+      event.preventDefault();
+      const newVideo = {
+        id: Date.now(),
+        title: document.getElementById("vTitle").value.trim(),
+        url: document.getElementById("vUrl").value.trim(),
+        description: document.getElementById("vDesc").value.trim()
+      };
+      storeData.videos.unshift(newVideo);
+      saveData();
+      event.target.reset();
+      alert("Naya Video add ho gaya!");
+    }
+
+    function addUpdate(event) {
+      event.preventDefault();
+      const today = new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+      const newUpdate = {
+        id: Date.now(),
+        date: today,
+        type: document.getElementById("uType").value,
+        title: document.getElementById("uTitle").value.trim(),
+        description: document.getElementById("uDesc").value.trim()
+      };
+      storeData.updates.unshift(newUpdate);
+      saveData();
+      event.target.reset();
+      alert("Naya Update post ho gaya!");
+    }
+
+    function deleteItem(type, id) {
+      if (type === "app") {
+        storeData.apps = storeData.apps.filter(item => item.id !== id);
+      } else if (type === "video") {
+        storeData.videos = storeData.videos.filter(item => item.id !== id);
+      } else if (type === "update") {
+        storeData.updates = storeData.updates.filter(item => item.id !== id);
+      }
+      saveData();
+    }
+
+    function renderAdminLists() {
+      const appList = document.getElementById("adminAppsList");
+      appList.innerHTML = "";
+      for (let i = 0; i < storeData.apps.length; i++) {
+        const a = storeData.apps[i];
+        appList.innerHTML += `
+          <div class="admin-item">
+            <span><strong>${a.name}</strong> (${a.version})</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem('app', ${a.id})">Delete</button>
+          </div>
+        `;
+      }
+
+      const vidList = document.getElementById("adminVideosList");
+      vidList.innerHTML = "";
+      for (let i = 0; i < storeData.videos.length; i++) {
+        const v = storeData.videos[i];
+        vidList.innerHTML += `
+          <div class="admin-item">
+            <span>${v.title}</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem('video', ${v.id})">Delete</button>
+          </div>
+        `;
+      }
+
+      const updList = document.getElementById("adminUpdatesList");
+      updList.innerHTML = "";
+      for (let i = 0; i < storeData.updates.length; i++) {
+        const u = storeData.updates[i];
+        updList.innerHTML += `
+          <div class="admin-item">
+            <span>${u.title}</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem('update', ${u.id})">Delete</button>
+          </div>
+        `;
+      }
+    }
+
+    function updateExportBox() {
+      document.getElementById("exportBox").value = JSON.stringify(storeData, null, 2);
+    }
+
+    function copyExportJson() {
+      updateExportBox();
+      const box = document.getElementById("exportBox");
+      box.select();
+      document.execCommand("copy");
+      alert("JSON copy ho gaya! Ab ise code mein DEFAULT_DATA ki jagah paste kar dein.");
+    }
+
+    function clearAllData() {
+      if (confirm("Kya aap saara data clear karna chahte hain?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        storeData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveData();
+        updateExportBox();
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
